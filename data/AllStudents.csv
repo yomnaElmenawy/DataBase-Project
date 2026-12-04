@@ -1,0 +1,101 @@
+student_id,name,email,requirement,final_GPA
+1,Michelle Carson,iduncan@gmail.com,In Progress,3.36
+2,Joseph Mcclure,matthew10@hotmail.com,Pending,3.2
+3,Robert Jones,david73@hotmail.com,In Progress,2.61
+4,Amber Moss,stevencampbell@allison.com,Completed,3.82
+5,Oscar Pennington,christopher42@osborn.com,In Progress,2.58
+6,Anthony Farmer,jessedouglas@gmail.com,In Progress,2.14
+7,Alison Payne,ycohen@holmes-shelton.com,In Progress,3.56
+8,Steven Jones,ysmith@king-martinez.com,In Progress,3.9
+9,Patricia Alexander,christopherlee@lucas-white.com,Completed,2.4
+10,John Moore,walkerstephen@yahoo.com,In Progress,3.72
+11,Denise Rodgers,kenneth15@carter.net,Completed,3.06
+12,Mathew Morgan,mathiseric@todd.com,Completed,3.81
+13,Ashley Bryant,caleb25@hotmail.com,Pending,3.73
+14,Kelly Sheppard,matthew15@hotmail.com,In Progress,2.71
+15,Jeffery Burns,lambzoe@young-martinez.com,Pending,2.1
+16,Alexandra Martinez,msnyder@yahoo.com,In Progress,3.65
+17,Jonathan Lee,otucker@santos.net,Pending,3.45
+18,Bradley Butler,ychang@roberts.biz,In Progress,2.47
+19,David Butler,hlopez@hotmail.com,In Progress,2.76
+20,Sherri Stevens,brettfields@hotmail.com,In Progress,2.03
+21,Susan Pratt,amylewis@yahoo.com,Completed,3.6
+22,Shannon Sellers,toniwood@gmail.com,Completed,2.53
+23,Zachary Lee,samuelkoch@hotmail.com,Completed,2.45
+24,Laura Myers,jennifer85@young-mills.com,In Progress,3.57
+25,Patrick Clark,susanclark@yahoo.com,Pending,3.07
+26,Barry Watts,jdunlap@gonzales.net,Completed,2.8
+27,Sabrina Osborne,kylepalmer@hall.com,Pending,3.81
+28,Micheal Scott,mooreadam@yahoo.com,Pending,2.24
+29,Leslie Davenport,anthonyanderson@hotmail.com,In Progress,3.16
+30,Carolyn Rubio,chanshane@hotmail.com,Pending,3.27
+31,Patricia Johnston,joshua29@hotmail.com,Completed,3.42
+32,Justin Moore,uyoung@singh.com,In Progress,3.73
+33,Miguel Porter,gterry@johnson-rogers.info,Completed,2.07
+34,Troy Santiago,paige76@yahoo.com,Completed,2.28
+35,Jason Jenkins,knappnichole@hotmail.com,Completed,2.05
+36,Christopher Jones,changpamela@yahoo.com,Completed,3.41
+37,Mark Ryan,npalmer@hall-compton.com,Completed,2.66
+38,William Anderson,tommycaldwell@gonzales.com,Completed,3.38
+39,Juan Garcia,kevinmueller@hotmail.com,Completed,3.72
+40,Jennifer Stephens,phurst@sparks-chapman.com,In Progress,2.08
+41,Brittany Taylor,anna78@yahoo.com,Completed,3.82
+42,Denise Wright,mariahuber@martinez.com,Completed,3.35
+43,Jeffrey Stevens,tonya48@wood-lopez.com,Completed,3.87
+44,Diane Padilla,steven88@hotmail.com,Completed,2.27
+45,Joshua Morales,bfuller@hotmail.com,Completed,3.57
+46,Jackie Chan,melissaclark@wolf-gibbs.com,In Progress,3.48
+47,Jonathan Baker,wallison@gmail.com,Pending,3.13
+48,Shawn Casey,rodriguezalexandria@webster.info,Pending,3.41
+49,Melanie Moreno,lisamay@gmail.com,In Progress,2.04
+50,Whitney Stein,alanbeck@gmail.com,Completed,3.37
+51,Matthew Acosta,carsonsharon@hotmail.com,Completed,3.74
+52,Kathryn Walter,ulewis@jordan.com,Completed,3.82
+53,Annette Contreras,vdavis@rodriguez-smith.com,Completed,3.09
+54,Tracy Reid,pbowen@estrada.com,Pending,3.39
+55,Whitney Bradshaw DDS,jeffmunoz@gmail.com,Completed,2.05
+56,Nathan Leon,erowe@hotmail.com,Completed,2.74
+57,Kelly Davis,wduarte@flores.com,In Progress,3.3
+58,Cheyenne Collins,cfrost@hotmail.com,In Progress,2.21
+59,Austin Martin,kevin01@nelson.com,Completed,2.99
+60,Samantha Camacho,elliottkelly@yahoo.com,Pending,2.2
+61,Joseph Rodriguez,joanneneal@yahoo.com,Pending,3.53
+62,William Chase,wrightwilliam@bates.com,Pending,3.72
+63,Rachel Williamson,kcollier@martin-adams.biz,Completed,3.91
+64,Lori Burnett,ysingleton@yahoo.com,Completed,2.84
+65,Ashley Ortega,dianalewis@david.com,In Progress,3.34
+66,Kathryn Roberts,allenwilliam@foster.org,Completed,3.88
+67,Luis Elliott,lancesavage@hotmail.com,Pending,3.28
+68,Joseph Stewart,sheilakramer@hotmail.com,Completed,3.49
+69,Robert Mccarty DDS,moyerchristopher@walker.net,In Progress,2.31
+70,Nicole Sullivan,xbell@hernandez-hernandez.info,Pending,3.03
+71,Amanda Buchanan,stephenhernandez@grimes.org,Pending,2.16
+72,Felicia Fox,burtonpaul@reynolds.com,Pending,2.45
+73,Juan Turner,denisewilson@gmail.com,Pending,2.06
+74,Jamie Garcia,danielcarlson@yahoo.com,Pending,3.4
+75,Amanda Garza,devin02@davis.net,In Progress,3.32
+76,Mary Garcia,staceywells@gmail.com,Pending,3.66
+77,Wayne Larson,pattersonashley@miller.com,In Progress,3.25
+78,Juan Bradley,fordcynthia@yahoo.com,In Progress,3.37
+79,Timothy Daniels,stuartavila@yahoo.com,In Progress,2.1
+80,Adam Cameron,sandersana@perez.com,Pending,2.08
+81,Christopher Le,joseph60@hotmail.com,Pending,2.72
+82,John Chang,robinsoncody@perez-andersen.info,Completed,2.48
+83,David George,randallwilliams@ford.com,Pending,3.54
+84,Brenda Parker,michaelrodriguez@gmail.com,In Progress,3.63
+85,Gabriel Jackson,bkirk@hotmail.com,In Progress,3.84
+86,Melissa Johnson,medinaeric@gmail.com,In Progress,2.03
+87,Terri Turner,adamsdebra@chambers.info,In Progress,3.74
+88,Eric Mills,adam95@hotmail.com,Pending,2.79
+89,Ivan Walker,robert09@bentley-johnson.net,In Progress,2.5
+90,Bradley Walker,cindyadams@hotmail.com,In Progress,2.1
+91,Micheal Kim,jonathangilbert@yahoo.com,In Progress,2.03
+92,Christopher Cowan,patricia15@yahoo.com,Completed,3.13
+93,Amy Taylor,vclark@gonzales.biz,Pending,2.29
+94,Lance Morris,phillipnelson@chavez.org,In Progress,3.54
+95,Felicia Peterson,ilewis@white-rojas.com,Completed,3.03
+96,Cassandra Olsen,kristenthomas@hotmail.com,In Progress,3.61
+97,Gloria Schmidt,hbrown@barr.com,Completed,3.43
+98,Karen Moore,epowers@walsh.com,Completed,2.01
+99,Samuel Deleon,stephaniemeyer@hotmail.com,Pending,2.51
+100,Shannon Young,lmccullough@hotmail.com,Completed,3.38

@@ -38,7 +38,7 @@ This project was built as part of a database course (Phase 5), covering schema d
 | `student_internship` | `(student_id, internship_id)` | Many-to-many junction: students ↔ internships |
 | `evaluator` | `evaluator_id` | People who assess student performance |
 | `evaluation` | `evaluation_id` | Scores and comments per internship |
-| `report` | `report_id` | Weekly/final reports submitted per internship |
+| `report` | `report_id` | Initial / Midterm / Final reports submitted per internship |
 
 ### Entity Relationships
 
@@ -56,27 +56,24 @@ coordinator ──< organization ──< mentors
 - `student_internship` is a **junction table** with a composite primary key `(student_id, internship_id)`, supporting many-to-many relationships between students and internships.
 - `internship` holds foreign keys to `mentors`, `coordinator`, and `organization` — it is the central linking table.
 - `evaluation.final_score` is nullable (`DECIMAL(5,2)`) to allow pending evaluations.
-- `report.type` supports values like `Weekly` and `Final` to distinguish report categories.
+- `report.type` distinguishes report stages: `Initial`, `Midterm` and `Final`.
 
 ---
 
 ## 📁 Project Structure
 
 ```
-database_project/
-├── phase 5/
-│   ├── phase5.sql              # Full schema + queries + views + stored procedure
-│   ├── AllStudents.csv         # Sample student data
-│   ├── coordinator.csv         # Sample coordinator data
-│   ├── organization_big.csv    # Sample organization data
-│   ├── mentors_big.csv         # Sample mentor data
-│   ├── internship.csv          # Sample internship data
-│   ├── student_internship.csv  # Sample junction table data
-│   ├── evaluator.csv           # Sample evaluator data
-│   ├── evaluation.csv          # Sample evaluation data
-│   └── report.csv              # Sample report data
-├── phase5-DIS.sql              # Alternate version with ROW_NUMBER() window function
-└── last last.docx              # Project report/documentation
+DataBase-Project/
+├── sql/
+│   ├── setup.sql           # Runs 01, 02, 04 and 05 in order
+│   ├── 01_schema.sql       # Database + 9 tables (safe to re-run)
+│   ├── 02_load_data.sql    # Loads the CSVs from data/
+│   ├── 03_queries.sql      # 6 analytical queries
+│   ├── 04_views.sql        # 5 role-based views
+│   └── 05_procedures.sql   # GetStudentDetailsById
+├── data/                   # Sample data, one CSV per table
+└── docs/
+    └── Project Report.docx
 ```
 
 ---
@@ -85,88 +82,87 @@ database_project/
 
 ### Prerequisites
 
-- MySQL 8.0 or later
-- MySQL Workbench (recommended) or any MySQL client
+- MySQL 8.0 or later (views use window functions)
+- MySQL command-line client or MySQL Workbench
 
-### 1 — Create the database
-
-```sql
-CREATE DATABASE field_training_2;
-USE field_training_2;
-```
-
-Or run the full script:
+### 1 — Clone
 
 ```bash
-mysql -u root -p < "phase 5/phase5.sql"
+git clone https://github.com/yomnaElmenawy/DataBase-Project.git
+cd DataBase-Project
 ```
 
-### 2 — Load sample data
+### 2 — Build the database (one command)
 
-Import the CSV files in this order (to respect foreign key constraints):
+Run from the repository root so the CSV paths resolve:
 
-```
-1. AllStudents.csv
-2. coordinator.csv
-3. organization_big.csv
-4. mentors_big.csv
-5. internship.csv
-6. student_internship.csv
-7. evaluator.csv
-8. evaluation.csv
-9. report.csv
+```bash
+mysql --local-infile=1 -u root -p < sql/setup.sql
 ```
 
-In MySQL Workbench: right-click the table → **Table Data Import Wizard** → select the matching CSV.
+This creates the schema, loads every CSV in foreign-key order, and creates the views and stored procedure. If `LOCAL INFILE` is disabled on your server, run `SET GLOBAL local_infile = 1;` as an admin first, or import the CSVs with Workbench's **Table Data Import Wizard** in this order: AllStudents → coordinator → organization → mentors → internship → student_internship → evaluator → evaluation → report.
 
-### 3 — Verify
+### 3 — Run the analytical queries
 
-```sql
-SELECT COUNT(*) FROM AllStudents;
-SELECT COUNT(*) FROM internship;
+```bash
+mysql -u root -p < sql/03_queries.sql
 ```
+
+### ⚠️ Known data issue
+
+26 rows in `data/internship.csv` reference `org_id` 51–70, which do not exist in `data/organization.csv` (it only has IDs 1–50). MySQL skips these rows with a warning during loading, along with the student, evaluation and report rows that depend on them. The load script prints those warnings so the gap is visible.
 
 ---
 
 ## 🔍 Analytical Queries
 
-The project includes **6 analytical queries** that answer real business questions:
+The project includes **6 analytical queries** (`sql/03_queries.sql`) that answer real business questions. "This semester" is measured back from `@as_of_date`, which defaults to `2025-05-14` (the end of the sample data); set it to `CURDATE()` for live data.
 
 | # | Question |
 |---|---|
 | 1 | Which organizations have the **highest number of students** interning this semester? |
-| 2 | Which organizations have **hosted the most internships** over the past three semesters? |
+| 2 | Which organizations have **hosted the most internships** over the past three semesters (18 months)? |
 | 3 | Which coordinators are **managing the most students** this semester? |
-| 4 | How does **grade distribution compare** across different organizations? |
-| 5 | Which students have the **highest internship grades** in each field of study? |
+| 4 | How does **grade distribution compare** across different organizations (avg / min / max)? |
+| 5 | Which students have the **highest internship grades** in each field of study? (top-ranked per field via `RANK()`) |
 | 6 | Which students have **completed their internships** this semester, and when? |
 
-### Example — Top organizations by student count
+### Example — Top student per field of study (window function)
 
 ```sql
-SELECT o.name AS organization_name, COUNT(si.student_id) AS student_count
-FROM organization o
-JOIN internship i ON o.org_id = i.org_id
-JOIN student_internship si ON i.internship_id = si.internship_id
-WHERE i.start_date >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
-GROUP BY o.name
-ORDER BY student_count DESC;
+SELECT field_of_study, student_id, student_name, avg_grade
+FROM (
+    SELECT m.department AS field_of_study, s.student_id, s.name AS student_name,
+           ROUND(AVG(e.final_score), 2) AS avg_grade,
+           RANK() OVER (PARTITION BY m.department ORDER BY AVG(e.final_score) DESC) AS grade_rank
+    FROM AllStudents s
+    JOIN student_internship si ON s.student_id = si.student_id
+    JOIN internship i          ON si.internship_id = i.internship_id
+    JOIN mentors m             ON i.mentor_id = m.mentor_id
+    JOIN evaluation e          ON i.internship_id = e.internship_id
+    WHERE e.final_score IS NOT NULL
+    GROUP BY m.department, s.student_id, s.name
+) ranked
+WHERE grade_rank = 1;
 ```
 
 ### Example — Grade distribution by organization
 
 ```sql
-SELECT o.name AS organization_name,
-       AVG(e.final_score) AS avg_grade,
+SELECT o.org_id, o.name AS organization_name,
+       ROUND(AVG(e.final_score), 2) AS avg_grade,
+       MIN(e.final_score) AS min_grade,
+       MAX(e.final_score) AS max_grade,
        COUNT(e.evaluation_id) AS grade_count
 FROM organization o
 JOIN internship i ON o.org_id = i.org_id
-JOIN student_internship si ON i.internship_id = si.internship_id
 JOIN evaluation e ON i.internship_id = e.internship_id
 WHERE e.final_score IS NOT NULL
-GROUP BY o.name
+GROUP BY o.org_id, o.name
 ORDER BY avg_grade DESC;
 ```
+
+> Evaluations belong to internships, so this query does not join through `student_internship`. Joining through it would repeat each grade once per student and inflate the count.
 
 ---
 
@@ -192,10 +188,10 @@ SELECT * FROM AdminView;
 
 ```sql
 SELECT * FROM CoordinatorView
-WHERE coordinator_name = 'Jane Smith';
+WHERE coordinator_id = 8;
 ```
 
-> **Note:** `phase5-DIS.sql` contains an improved `AdminView` that uses `ROW_NUMBER() OVER (PARTITION BY ...)` instead of a correlated subquery for better performance on large datasets.
+> **Note:** The views find each internship's latest report with `ROW_NUMBER() OVER (PARTITION BY internship_id ...)`, a single pass instead of a correlated subquery per row.
 
 ---
 
@@ -203,7 +199,7 @@ WHERE coordinator_name = 'Jane Smith';
 
 ### `GetStudentDetailsById`
 
-Returns a full profile for a student by their ID — internship, organization, mentor, coordinator, evaluation score, weekly report count, and latest report date.
+Returns a full profile for a student by their ID — internship, organization, mentor, coordinator, evaluation score, report count, and latest report date.
 
 ```sql
 CALL GetStudentDetailsById(4);
@@ -221,7 +217,7 @@ CALL GetStudentDetailsById(4);
 | `coordinator_name` | University coordinator |
 | `final_score` | Evaluation grade |
 | `evaluation_comments` | Evaluator feedback |
-| `weekly_report_count` | Number of weekly reports submitted |
+| `report_count` | Number of reports submitted (Initial / Midterm / Final) |
 | `latest_report_date` | Date of most recent report |
 
 **Error handling:** Raises `SQLSTATE '45000'` with a descriptive message if the student ID does not exist.
