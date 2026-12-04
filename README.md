@@ -4,6 +4,7 @@
 
 **A relational database system for managing student internships — built with MySQL.**
 
+[![mysql](https://github.com/yomnaElmenawy/DataBase-Project/actions/workflows/tests.yml/badge.svg)](https://github.com/yomnaElmenawy/DataBase-Project/actions/workflows/tests.yml)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com)
 [![SQL](https://img.shields.io/badge/SQL-DDL%20%2B%20DML-orange?style=flat-square)](#)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)

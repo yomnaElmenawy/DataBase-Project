@@ -1,0 +1,39 @@
+name: mysql
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # MySQL 8 is preinstalled on GitHub's Ubuntu runners (user root / password root)
+      - name: Start MySQL
+        run: |
+          sudo systemctl start mysql.service
+          mysql -uroot -proot -e "SET GLOBAL local_infile = 1;"
+      - name: Build schema, load data, create views and procedure
+        run: mysql --local-infile=1 -uroot -proot < sql/setup.sql
+      - name: Run the analytical queries
+        run: mysql -uroot -proot --table < sql/03_queries.sql
+      - name: Query every view
+        run: |
+          for v in AdminView CoordinatorView StudentView MentorView EvaluatorView; do
+            mysql -uroot -proot field_training_2 -e "SELECT '$v' AS view_name, COUNT(*) AS row_count FROM $v;"
+          done
+      - name: Call the stored procedure
+        run: |
+          mysql -uroot -proot --table field_training_2 -e "CALL GetStudentDetailsById(4);"
+          # An unknown id must raise the custom error
+          if mysql -uroot -proot field_training_2 -e "CALL GetStudentDetailsById(999999);" 2>err.txt; then
+            echo "Expected an error for an unknown student id"; exit 1
+          fi
+          grep "Invalid student_id" err.txt
+      - name: Scripts are safe to re-run
+        run: |
+          mysql -uroot -proot < sql/01_schema.sql
+          mysql -uroot -proot < sql/04_views.sql
+          mysql -uroot -proot < sql/05_procedures.sql
